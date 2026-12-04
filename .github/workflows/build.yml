@@ -1,0 +1,14 @@
+on: workflow_dispatch
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ilammy/msvc-dev-cmd@v1
+      - run: cmake --preset msvc-x64
+      - run: cmake --build --preset msvc-x64-release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: anitomy-exe
+          path: bin/RelWithDebInfo/anitomy.exe
