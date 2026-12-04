@@ -1,0 +1,15 @@
+on: workflow_dispatch
+
+jobs:
+  build-linux:
+    runs-on: ubuntu-latest
+    container: gcc:16
+    steps:
+      - uses: actions/checkout@v4
+      - run: apt-get update && apt-get install -y cmake ninja-build
+      - run: cmake --preset gcc-x64 -DCMAKE_EXE_LINKER_FLAGS="-static-libstdc++ -static-libgcc"
+      - run: cmake --build --preset gcc-x64-release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: anitomy-linux
+          path: bin/RelWithDebInfo/anitomy
